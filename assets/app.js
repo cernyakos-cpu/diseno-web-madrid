@@ -13,11 +13,11 @@ nav?.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove
 const taller=$('.taller');
 if(taller){
   const S={
-    moda:{n:'Casa Olmo',t:'Ropa que dura más de una temporada',p:'Prendas de pequeños talleres, elegidas una a una.',c:'Ver la colección',k:'botella',l:[['Camisas','desde 49 €'],['Punto','desde 65 €'],['Abrigos','desde 140 €']]},
-    pelu:{n:'Estudio Lola',t:'El corte que te sienta bien',p:'Corte, color y cuidado del cabello, con cita y sin prisas.',c:'Reservar cita',k:'burdeos',l:[['Corte y peinado','28 €'],['Color','desde 45 €'],['Tratamiento','30 €']]},
-    cafe:{n:'Café Nogal',t:'Café recién tostado, cada mañana',p:'Grano de origen, bollería del día y una mesa junto a la ventana.',c:'Ver la carta',k:'terracota',l:[['Espresso','1,80 €'],['Café con leche','2,40 €'],['Desayuno','6,50 €']]},
-    rest:{n:'La Brasa',t:'Cocina de mercado, a fuego vivo',p:'La carta cambia con lo que llega cada mañana.',c:'Reservar mesa',k:'grafito',l:[['Menú del día','15,90 €'],['Menú degustación','42 €'],['Arroces','desde 18 €']]},
-    taller:{n:'Motor Ribera',t:'Tu coche, listo cuando te decimos',p:'Diagnóstico claro y presupuesto antes de tocar nada.',c:'Pedir presupuesto',k:'cobalto',l:[['Cambio de aceite','desde 69 €'],['Frenos','desde 95 €'],['Pre-ITV','35 €']]}};
+    moda:{a:'Compramos poco y elegimos bien',b:'Conocemos a quien cose cada prenda y te contamos de dónde viene.',d:'Pruébatelo sin prisa',n:'Casa Olmo',t:'Ropa que dura más de una temporada',p:'Prendas de pequeños talleres, elegidas una a una.',c:'Ver la colección',k:'botella',l:[['Camisas','desde 49 €'],['Punto','desde 65 €'],['Abrigos','desde 140 €']]},
+    pelu:{a:'Primero escuchamos, luego cortamos',b:'Vemos tu pelo, tu rutina y el tiempo que quieres dedicarle. Después decidimos juntos.',d:'Tu próxima cita, en un minuto',n:'Estudio Lola',t:'El corte que te sienta bien',p:'Corte, color y cuidado del cabello, con cita y sin prisas.',c:'Reservar cita',k:'burdeos',l:[['Corte y peinado','28 €'],['Color','desde 45 €'],['Tratamiento','30 €']]},
+    cafe:{a:'Tostamos cada semana',b:'Trabajamos con lotes pequeños y cambiamos el café según la temporada.',d:'Hoy huele a pan recién hecho',n:'Café Nogal',t:'Café recién tostado, cada mañana',p:'Grano de origen, bollería del día y una mesa junto a la ventana.',c:'Ver la carta',k:'terracota',l:[['Espresso','1,80 €'],['Café con leche','2,40 €'],['Desayuno','6,50 €']]},
+    rest:{a:'Del mercado a la brasa',b:'Compramos a primera hora y cocinamos con pocas cosas, bien hechas.',d:'Guárdate una mesa para esta noche',n:'La Brasa',t:'Cocina de mercado, a fuego vivo',p:'La carta cambia con lo que llega cada mañana.',c:'Reservar mesa',k:'grafito',l:[['Menú del día','15,90 €'],['Menú degustación','42 €'],['Arroces','desde 18 €']]},
+    taller:{a:'Te enseñamos lo que cambiamos',b:'Fotos de cada pieza, precio cerrado y garantía por escrito.',d:'¿Un ruido raro? Tráelo y lo miramos',n:'Motor Ribera',t:'Tu coche, listo cuando te decimos',p:'Diagnóstico claro y presupuesto antes de tocar nada.',c:'Pedir presupuesto',k:'cobalto',l:[['Cambio de aceite','desde 69 €'],['Frenos','desde 95 €'],['Pre-ITV','35 €']]}};
   const K={botella:['#0d2b26','#14614f'],burdeos:['#2f0f1c','#8a2145'],terracota:['#371a10','#a3452a'],grafito:['#16181d','#33363f'],cobalto:['#111a4f','#2b3fd0']};
   const e={s:'moda',e:'elegante',k:'botella'},inp=$('#negocio'),pants=$$('.pant',taller);
   const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,26)||'tunegocio';
@@ -27,7 +27,9 @@ if(taller){
     document.body.style.setProperty('--d',d);document.body.style.setProperty('--a',a);inp.placeholder=o.n;
     pants.forEach((p,i)=>{p.dataset.s=e.e;$('.m-nav b',p).textContent=n;$('strong',p).textContent=o.t;$('p',p).textContent=o.p;$$('.c',p).forEach(x=>x.textContent=o.c);
       $$('.m-serv div',p).forEach((f,j)=>{f.children[0].textContent=o.l[j][0];f.children[1].textContent=o.l[j][1]});
-      const src=`assets/img/demo-${e.s}${i?2:1}.webp`,im=$('img',p);if(im.getAttribute('src')!==src)im.src=src;
+      const t=$$('.t2',p);t[0].textContent=o.a;t[1].textContent=o.d;$('.s-nos .d2',p).textContent=o.b;$('.n2',p).textContent=n;$('.dom',p).textContent=slug(n)+'.es';
+      $$('img',p).forEach((im,k)=>{const src=`assets/img/demo-${e.s}${(i+k)%2?2:1}.webp`;if(im.getAttribute('src')!==src)im.src=src});
+      if(funde)p.scrollTop=0;
       if(funde&&!quieto)p.animate([{opacity:.15,filter:'blur(6px)'},{opacity:1,filter:'none'}],{duration:480,easing:'ease-out'})});
     $('.url span').textContent=slug(n)+'.es';
     $('#idea').href=carta('Quiero una web como esta',`Hola, Akos:\n\nHe probado el diseñador de tu web y me gusta esta idea:\n\n- Negocio: ${n}\n- Sector: ${$('[data-s="'+e.s+'"]',$('.panel')).textContent}\n- Estilo: ${e.e}\n- Color: ${e.k}\n\nMe gustaría que la web sirviera para: `)};
@@ -35,11 +37,27 @@ if(taller){
   $('.panel').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
     for(const g of ['s','e','k'])if(b.dataset[g]){e[g]=b.dataset[g];marca(g,e[g]);if(g==='s'){e.k=S[e.s].k;marca('k',e.k)}pinta(g!=='k')}});
   pinta();
+  // Las dos pantallas se desplazan y su menú funciona
+  let tocado=false;
+  pants.forEach(p=>{
+    ['wheel','pointerdown','keydown'].forEach(t=>p.addEventListener(t,()=>{tocado=true},{passive:true}));
+    p.addEventListener('scroll',()=>p.closest('.pantalla')?.classList.toggle('bajo',p.scrollTop>8),{passive:true});
+    p.addEventListener('click',ev=>{const b=ev.target.closest('[data-ir]');if(!b)return;const d={nos:'.s-nos',hor:'.s-hor'}[b.dataset.ir];
+      const y=d?$(d,p).offsetTop-(p.closest('.pantalla')?p.clientWidth*.14:0):0;p.scrollTo({top:y,behavior:quieto?'auto':'smooth'})})});
+  // Un pequeño movimiento, una sola vez, para que se note que hay más
+  if(!quieto){const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
+    setTimeout(()=>{if(tocado)return;pants.forEach(p=>p.scrollTo({top:p.clientHeight*.22,behavior:'smooth'}));setTimeout(()=>{if(!tocado)pants.forEach(p=>p.scrollTo({top:0,behavior:'smooth'}))},1100)},1500)},{threshold:.5});io.observe($('.giro'))}
   const v=$('.vista'),g=$('.giro');
   if(!quieto&&matchMedia('(hover:hover) and (min-width:961px)').matches){
     v.addEventListener('pointermove',m=>{const r=v.getBoundingClientRect();g.style.setProperty('--ry',((m.clientX-r.left)/r.width-.5)*7+'deg');g.style.setProperty('--rx',(.5-(m.clientY-r.top)/r.height)*5+'deg')});
     v.addEventListener('pointerleave',()=>{g.style.setProperty('--ry','0deg');g.style.setProperty('--rx','0deg')})}
 }
+
+// Trabajos: cada pantalla se desplaza y empieza en la parte más útil
+$$('.ver img,.rollo img[data-y]').forEach(im=>{const c=im.parentElement;let puesto=false;
+  const pon=()=>{if(puesto||!im.clientHeight||!im.complete)return;puesto=true;c.scrollTop=im.clientHeight*im.dataset.y;
+    setTimeout(()=>c.addEventListener('scroll',()=>c.closest('.pc')?.classList.add('visto'),{passive:true}),300)};
+  im.addEventListener('load',pon);pon()});
 
 // Vídeo: solo se carga y se reproduce cuando se ve
 const mira=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!quieto?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});
