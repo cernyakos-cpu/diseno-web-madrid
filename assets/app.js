@@ -1,7 +1,8 @@
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const CORREO='cerny.akos@gmail.com', quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const euros=n=>n.toLocaleString('es-ES',{useGrouping:'always'})+' €';
+const EN=document.documentElement.lang==='en';
+const euros=n=>EN?'€'+n.toLocaleString('en-GB'):n.toLocaleString('es-ES',{useGrouping:'always'})+' €';
 const carta=(asunto,cuerpo)=>`mailto:${CORREO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
 
 // Menú del móvil
@@ -70,7 +71,7 @@ if(tpv){
   const suma=()=>{let t=0,m=0;const l=[];
     $$('input:checked',tpv).forEach(i=>{const p=+i.dataset.p;if(!p)return;i.dataset.m?m+=p:t+=p;l.push([i.dataset.n,euros(p)+(i.dataset.m?'/mes':'')])});
     $('.tique ul').replaceChildren(...l.map(f=>{const li=document.createElement('li');f.forEach(x=>{const s=document.createElement('span');s.textContent=x;li.append(s)});return li}));
-    $('#total').textContent=euros(t);$('#mes').textContent=m?`Más ${euros(m)} al mes de mantenimiento.`:'Sin cuota mensual.';
+    $('#total').textContent=euros(t);$('#mes').textContent=m?(EN?`Plus ${euros(m)} a month for maintenance.`:`Más ${euros(m)} al mes de mantenimiento.`):(EN?'No monthly fee.':'Sin cuota mensual.');
     pide.href=carta('Presupuesto web','Hola, Akos:\n\nHe hecho este cálculo en tu web:\n\n'+l.map(f=>'- '+f.join(': ')).join('\n')+`\n\nTotal: ${euros(t)} + IVA`+(m?` y ${euros(m)}/mes + IVA`:'')+'\n\nMi negocio es: ')};
   tpv.addEventListener('change',suma);suma();
 }
@@ -78,7 +79,7 @@ if(tpv){
 // Contacto: prepara un correo, no guarda nada
 $('.carta')?.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
   location.href=carta(`${d.get('que')}: ${d.get('nombre')}`,`Hola, Akos:\n\n${d.get('texto')}\n\nNegocio: ${d.get('nombre')}\nMe interesa: ${d.get('que')}`);
-  $('.aviso').textContent=`Se abre tu programa de correo con el mensaje escrito. Si no se abre, escríbeme a ${CORREO}.`});
+  $('.aviso').textContent=EN?`Your email app opens with the message written. If it doesn't open, write to me at ${CORREO}.`:`Se abre tu programa de correo con el mensaje escrito. Si no se abre, escríbeme a ${CORREO}.`});
 
 // Demo de reservas
 const res=$('#demo-citas');
@@ -86,12 +87,12 @@ if(res){let dia,hora;const D=$('.dias',res),H=$('.horas',res),ok=$('.ok',res),go
   const marca=(c,b)=>$$('button',c).forEach(x=>x.setAttribute('aria-pressed',x===b));
   const bot=(txt,f)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.setAttribute('aria-pressed',false);b.onclick=()=>f(b);return b};
   const horas=k=>{hora=null;go.disabled=true;H.replaceChildren(...['10:00','11:00','12:30','16:00','17:30','19:00'].map((h,i)=>{const b=bot(h,b=>{hora=h;marca(H,b);go.disabled=false});b.disabled=(i*3+k)%4===0;return b}))};
-  for(let i=1,k=0;k<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()===0||['25-12','1-1','6-1'].includes(d.getDate()+'-'+(d.getMonth()+1)))continue;const n=k++;D.append(bot(d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}),b=>{dia=d;marca(D,b);horas(n);ok.hidden=true}))}
-  go.onclick=()=>{ok.hidden=false;ok.textContent=`Cita de prueba: ${dia.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} a las ${hora}. En tu web, aquí se enviarían los correos de confirmación.`};
+  for(let i=1,k=0;k<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()===0||['25-12','1-1','6-1'].includes(d.getDate()+'-'+(d.getMonth()+1)))continue;const n=k++;D.append(bot(d.toLocaleDateString(EN?'en-GB':'es-ES',{weekday:'short',day:'numeric',month:'short'}),b=>{dia=d;marca(D,b);horas(n);ok.hidden=true}))}
+  go.onclick=()=>{ok.hidden=false;ok.textContent=EN?`Test appointment: ${dia.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} at ${hora}. On your website, confirmation emails would be sent here.`:`Cita de prueba: ${dia.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} a las ${hora}. En tu web, aquí se enviarían los correos de confirmación.`};
   D.firstChild.click();
 }
 
 // Demo de tienda
 const cesta=$('#demo-tienda');
-if(cesta){const n={};$$('.prod',cesta).forEach(p=>$('button',p).addEventListener('click',()=>{n[p.dataset.n]=(n[p.dataset.n]||0)+1;let u=0,t=0;$$('.prod',cesta).forEach(q=>{const c=n[q.dataset.n]||0;u+=c;t+=c*q.dataset.p});$('.ok',cesta).textContent=`Cesta: ${u} ${u===1?'producto':'productos'}, ${euros(t)}. Es una prueba, no se cobra nada.`}))}
+if(cesta){const n={};$$('.prod',cesta).forEach(p=>$('button',p).addEventListener('click',()=>{n[p.dataset.n]=(n[p.dataset.n]||0)+1;let u=0,t=0;$$('.prod',cesta).forEach(q=>{const c=n[q.dataset.n]||0;u+=c;t+=c*q.dataset.p});$('.ok',cesta).textContent=(EN?`Basket: ${u} ${u===1?'product':'products'}, ${euros(t)}. It's a test, nothing is charged.`:`Cesta: ${u} ${u===1?'producto':'productos'}, ${euros(t)}. Es una prueba, no se cobra nada.`)}))}
 }

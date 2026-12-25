@@ -199,3 +199,5 @@ body:has(.taller){--d:#0d2b26;--a:#14614f}.top{background:var(--d,var(--noche))!
 .fila span:last-child{white-space:nowrap}
 @media(max-width:600px){.pista{left:10px;bottom:10px;padding:5px 11px;font-size:.78rem}}
 @media(min-width:961px){.obra:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+
+.langs{display:flex;gap:4px;align-items:center;margin-left:auto;margin-right:12px}.langs a{font-size:1.3rem;line-height:1;text-decoration:none;opacity:.45;padding:4px;border-radius:6px;transition:opacity .2s}.langs a:hover,.langs a.on{opacity:1}.langs a.on{background:rgba(255,255,255,.12)}
